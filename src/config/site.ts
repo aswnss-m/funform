@@ -1,8 +1,8 @@
 export const siteConfig = {
-  name: "FunForm Template",
-  shortName: "FunForm",
+  name: "Fun Form",
+  shortName: "Fun Form",
   description:
-    "A modern Next.js template with shadcn/ui, Prisma, and Better Auth.",
+    "AI-powered interactive forms that feel like a conversation.",
   url: process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000",
   ogImage: "/og.png",
   author: "Aswin",

@@ -64,29 +64,29 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="flex min-h-[calc(100vh-12rem)] items-center justify-center p-4">
-      <Card className="w-full max-w-md">
-        <CardHeader className="space-y-1">
-          <CardTitle className="text-2xl font-bold">
-            Create an account
+    <div className="flex min-h-[calc(100vh-12rem)] items-center justify-center p-4 uppercase tracking-widest">
+      <Card className="w-full max-w-md border-8 border-foreground shadow-none rounded-none">
+        <CardHeader className="space-y-2 border-b-8 border-foreground pb-8 mb-8">
+          <CardTitle className="text-4xl font-black tracking-tighter">
+            REGISTER
           </CardTitle>
-          <CardDescription>
-            Enter your details to create your account
+          <CardDescription className="text-xs font-bold">
+            ENTER YOUR DETAILS TO CREATE YOUR ACCOUNT
           </CardDescription>
         </CardHeader>
         <CardContent>
           <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
               <FormField
                 control={form.control}
                 name="name"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Name</FormLabel>
+                    <FormLabel className="font-black">NAME</FormLabel>
                     <FormControl>
-                      <Input placeholder="John Doe" {...field} />
+                      <Input placeholder="JOHN DOE" {...field} />
                     </FormControl>
-                    <FormMessage />
+                    <FormMessage className="font-bold text-destructive" />
                   </FormItem>
                 )}
               />
@@ -95,11 +95,11 @@ export default function RegisterPage() {
                 name="email"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Email</FormLabel>
+                    <FormLabel className="font-black">EMAIL</FormLabel>
                     <FormControl>
-                      <Input placeholder="name@example.com" {...field} />
+                      <Input placeholder="NAME@EXAMPLE.COM" {...field} />
                     </FormControl>
-                    <FormMessage />
+                    <FormMessage className="font-bold text-destructive" />
                   </FormItem>
                 )}
               />
@@ -108,7 +108,7 @@ export default function RegisterPage() {
                 name="password"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Password</FormLabel>
+                    <FormLabel className="font-black">PASSWORD</FormLabel>
                     <FormControl>
                       <Input
                         type="password"
@@ -116,23 +116,23 @@ export default function RegisterPage() {
                         {...field}
                       />
                     </FormControl>
-                    <FormMessage />
+                    <FormMessage className="font-bold text-destructive" />
                   </FormItem>
                 )}
               />
-              <Button type="submit" className="w-full" disabled={loading}>
-                {loading ? "Creating account..." : "Register"}
+              <Button type="submit" className="w-full h-16 text-xl font-black border-4" disabled={loading}>
+                {loading ? "CREATING..." : "REGISTER"}
               </Button>
             </form>
           </Form>
         </CardContent>
-        <CardFooter className="flex flex-wrap justify-center gap-1 text-sm text-muted-foreground">
-          Already have an account?{" "}
+        <CardFooter className="flex flex-wrap justify-center gap-1 text-xs font-bold border-t-8 border-foreground mt-8 pt-8">
+          ALREADY HAVE AN ACCOUNT?{" "}
           <Link
             href="/login"
-            className="font-medium text-primary underline-offset-4 hover:underline"
+            className="font-black underline underline-offset-4 decoration-2 hover:bg-foreground hover:text-background px-1"
           >
-            Login
+            LOGIN
           </Link>
         </CardFooter>
       </Card>

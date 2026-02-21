@@ -61,27 +61,27 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="flex min-h-[calc(100vh-12rem)] items-center justify-center p-4">
-      <Card className="w-full max-w-md">
-        <CardHeader className="space-y-1">
-          <CardTitle className="text-2xl font-bold">Login</CardTitle>
-          <CardDescription>
-            Enter your email and password to login to your account
+    <div className="flex min-h-[calc(100vh-12rem)] items-center justify-center p-4 uppercase tracking-widest">
+      <Card className="w-full max-w-md border-8 border-foreground shadow-none rounded-none">
+        <CardHeader className="space-y-2 border-b-8 border-foreground pb-8 mb-8">
+          <CardTitle className="text-4xl font-black tracking-tighter">LOGIN</CardTitle>
+          <CardDescription className="text-xs font-bold">
+            ENTER YOUR EMAIL AND PASSWORD TO LOGIN TO YOUR ACCOUNT
           </CardDescription>
         </CardHeader>
         <CardContent>
           <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
               <FormField
                 control={form.control}
                 name="email"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Email</FormLabel>
+                    <FormLabel className="font-black">EMAIL</FormLabel>
                     <FormControl>
-                      <Input placeholder="name@example.com" {...field} />
+                      <Input placeholder="NAME@EXAMPLE.COM" {...field} />
                     </FormControl>
-                    <FormMessage />
+                    <FormMessage className="font-bold text-destructive" />
                   </FormItem>
                 )}
               />
@@ -91,13 +91,7 @@ export default function LoginPage() {
                 render={({ field }) => (
                   <FormItem>
                     <div className="flex items-center justify-between">
-                      <FormLabel>Password</FormLabel>
-                      <Link
-                        href="/forgot-password"
-                        className="text-xs text-muted-foreground hover:underline"
-                      >
-                        Forgot your password?
-                      </Link>
+                      <FormLabel className="font-black">PASSWORD</FormLabel>
                     </div>
                     <FormControl>
                       <Input
@@ -106,23 +100,23 @@ export default function LoginPage() {
                         {...field}
                       />
                     </FormControl>
-                    <FormMessage />
+                    <FormMessage className="font-bold text-destructive" />
                   </FormItem>
                 )}
               />
-              <Button type="submit" className="w-full" disabled={loading}>
-                {loading ? "Logging in..." : "Login"}
+              <Button type="submit" className="w-full h-16 text-xl font-black border-4" disabled={loading}>
+                {loading ? "LOGGING IN..." : "LOGIN"}
               </Button>
             </form>
           </Form>
         </CardContent>
-        <CardFooter className="flex flex-wrap justify-center gap-1 text-sm text-muted-foreground">
-          Don&apos;t have an account?{" "}
+        <CardFooter className="flex flex-wrap justify-center gap-1 text-xs font-bold border-t-8 border-foreground mt-8 pt-8">
+          DON&apos;T HAVE AN ACCOUNT?{" "}
           <Link
             href="/register"
-            className="font-medium text-primary underline-offset-4 hover:underline"
+            className="font-black underline underline-offset-4 decoration-2 hover:bg-foreground hover:text-background px-1"
           >
-            Register
+            REGISTER
           </Link>
         </CardFooter>
       </Card>

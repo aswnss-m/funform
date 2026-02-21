@@ -1,23 +1,14 @@
 import "./globals.css";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { Footer } from "@/components/footer";
-import { Navbar } from "@/components/navbar";
 import { ThemeProvider } from "@/components/theme-provider";
 import { siteConfig } from "@/config/site";
-
-// Font files
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: [ "latin" ],
-});
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: [ "latin" ],
 });
 
-// Site metadata ,checkout @/config/site and ./manifest.ts to add more details
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
@@ -62,32 +53,21 @@ export const metadata: Metadata = {
   manifest: "/manifest.json",
 };
 
-// Root Layout
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      {
-        //? The theme provider makes the hydration errors, that is why we have to supress hydration warning on the parent element body
-      }
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} bg-background antialiased min-h-screen flex flex-col`}
-        suppressHydrationWarning
-      >
+    <html lang="en" suppressHydrationWarning >
+      <body className={`${geistMono.variable} font-mono bg-background antialiased min-h-screen uppercase`}>
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
           enableSystem
           disableTransitionOnChange
         >
-          <div className="min-h-screen flex flex-col">
-            <Navbar />
-            <main className="grow">{children}</main>
-            <Footer />
-          </div>
+          {children}
         </ThemeProvider>
       </body>
     </html>
