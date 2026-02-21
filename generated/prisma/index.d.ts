@@ -3985,6 +3985,7 @@ export namespace Prisma {
     type: number
     order: number
     formId: number
+    questions: number
     _all: number
   }
 
@@ -4019,6 +4020,7 @@ export namespace Prisma {
     type?: true
     order?: true
     formId?: true
+    questions?: true
     _all?: true
   }
 
@@ -4114,6 +4116,7 @@ export namespace Prisma {
     type: string
     order: number
     formId: string
+    questions: string[]
     _count: FieldCountAggregateOutputType | null
     _avg: FieldAvgAggregateOutputType | null
     _sum: FieldSumAggregateOutputType | null
@@ -4141,6 +4144,7 @@ export namespace Prisma {
     type?: boolean
     order?: boolean
     formId?: boolean
+    questions?: boolean
     form?: boolean | FormDefaultArgs<ExtArgs>
     answers?: boolean | Field$answersArgs<ExtArgs>
     _count?: boolean | FieldCountOutputTypeDefaultArgs<ExtArgs>
@@ -4152,6 +4156,7 @@ export namespace Prisma {
     type?: boolean
     order?: boolean
     formId?: boolean
+    questions?: boolean
     form?: boolean | FormDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["field"]>
 
@@ -4161,6 +4166,7 @@ export namespace Prisma {
     type?: boolean
     order?: boolean
     formId?: boolean
+    questions?: boolean
     form?: boolean | FormDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["field"]>
 
@@ -4170,9 +4176,10 @@ export namespace Prisma {
     type?: boolean
     order?: boolean
     formId?: boolean
+    questions?: boolean
   }
 
-  export type FieldOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "label" | "type" | "order" | "formId", ExtArgs["result"]["field"]>
+  export type FieldOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "label" | "type" | "order" | "formId" | "questions", ExtArgs["result"]["field"]>
   export type FieldInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     form?: boolean | FormDefaultArgs<ExtArgs>
     answers?: boolean | Field$answersArgs<ExtArgs>
@@ -4197,6 +4204,7 @@ export namespace Prisma {
       type: string
       order: number
       formId: string
+      questions: string[]
     }, ExtArgs["result"]["field"]>
     composites: {}
   }
@@ -4627,6 +4635,7 @@ export namespace Prisma {
     readonly type: FieldRef<"Field", 'String'>
     readonly order: FieldRef<"Field", 'Int'>
     readonly formId: FieldRef<"Field", 'String'>
+    readonly questions: FieldRef<"Field", 'String[]'>
   }
     
 
@@ -10492,7 +10501,8 @@ export namespace Prisma {
     label: 'label',
     type: 'type',
     order: 'order',
-    formId: 'formId'
+    formId: 'formId',
+    questions: 'questions'
   };
 
   export type FieldScalarFieldEnum = (typeof FieldScalarFieldEnum)[keyof typeof FieldScalarFieldEnum]
@@ -10808,6 +10818,7 @@ export namespace Prisma {
     type?: StringFilter<"Field"> | string
     order?: IntFilter<"Field"> | number
     formId?: StringFilter<"Field"> | string
+    questions?: StringNullableListFilter<"Field">
     form?: XOR<FormScalarRelationFilter, FormWhereInput>
     answers?: AnswerListRelationFilter
   }
@@ -10818,6 +10829,7 @@ export namespace Prisma {
     type?: SortOrder
     order?: SortOrder
     formId?: SortOrder
+    questions?: SortOrder
     form?: FormOrderByWithRelationInput
     answers?: AnswerOrderByRelationAggregateInput
   }
@@ -10831,6 +10843,7 @@ export namespace Prisma {
     type?: StringFilter<"Field"> | string
     order?: IntFilter<"Field"> | number
     formId?: StringFilter<"Field"> | string
+    questions?: StringNullableListFilter<"Field">
     form?: XOR<FormScalarRelationFilter, FormWhereInput>
     answers?: AnswerListRelationFilter
   }, "id">
@@ -10841,6 +10854,7 @@ export namespace Prisma {
     type?: SortOrder
     order?: SortOrder
     formId?: SortOrder
+    questions?: SortOrder
     _count?: FieldCountOrderByAggregateInput
     _avg?: FieldAvgOrderByAggregateInput
     _max?: FieldMaxOrderByAggregateInput
@@ -10857,6 +10871,7 @@ export namespace Prisma {
     type?: StringWithAggregatesFilter<"Field"> | string
     order?: IntWithAggregatesFilter<"Field"> | number
     formId?: StringWithAggregatesFilter<"Field"> | string
+    questions?: StringNullableListFilter<"Field">
   }
 
   export type SubmissionWhereInput = {
@@ -11346,6 +11361,7 @@ export namespace Prisma {
     label: string
     type?: string
     order: number
+    questions?: FieldCreatequestionsInput | string[]
     form: FormCreateNestedOneWithoutFieldsInput
     answers?: AnswerCreateNestedManyWithoutFieldInput
   }
@@ -11356,6 +11372,7 @@ export namespace Prisma {
     type?: string
     order: number
     formId: string
+    questions?: FieldCreatequestionsInput | string[]
     answers?: AnswerUncheckedCreateNestedManyWithoutFieldInput
   }
 
@@ -11364,6 +11381,7 @@ export namespace Prisma {
     label?: StringFieldUpdateOperationsInput | string
     type?: StringFieldUpdateOperationsInput | string
     order?: IntFieldUpdateOperationsInput | number
+    questions?: FieldUpdatequestionsInput | string[]
     form?: FormUpdateOneRequiredWithoutFieldsNestedInput
     answers?: AnswerUpdateManyWithoutFieldNestedInput
   }
@@ -11374,6 +11392,7 @@ export namespace Prisma {
     type?: StringFieldUpdateOperationsInput | string
     order?: IntFieldUpdateOperationsInput | number
     formId?: StringFieldUpdateOperationsInput | string
+    questions?: FieldUpdatequestionsInput | string[]
     answers?: AnswerUncheckedUpdateManyWithoutFieldNestedInput
   }
 
@@ -11383,6 +11402,7 @@ export namespace Prisma {
     type?: string
     order: number
     formId: string
+    questions?: FieldCreatequestionsInput | string[]
   }
 
   export type FieldUpdateManyMutationInput = {
@@ -11390,6 +11410,7 @@ export namespace Prisma {
     label?: StringFieldUpdateOperationsInput | string
     type?: StringFieldUpdateOperationsInput | string
     order?: IntFieldUpdateOperationsInput | number
+    questions?: FieldUpdatequestionsInput | string[]
   }
 
   export type FieldUncheckedUpdateManyInput = {
@@ -11398,6 +11419,7 @@ export namespace Prisma {
     type?: StringFieldUpdateOperationsInput | string
     order?: IntFieldUpdateOperationsInput | number
     formId?: StringFieldUpdateOperationsInput | string
+    questions?: FieldUpdatequestionsInput | string[]
   }
 
   export type SubmissionCreateInput = {
@@ -11977,6 +11999,14 @@ export namespace Prisma {
     not?: NestedIntFilter<$PrismaModel> | number
   }
 
+  export type StringNullableListFilter<$PrismaModel = never> = {
+    equals?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    has?: string | StringFieldRefInput<$PrismaModel> | null
+    hasEvery?: string[] | ListStringFieldRefInput<$PrismaModel>
+    hasSome?: string[] | ListStringFieldRefInput<$PrismaModel>
+    isEmpty?: boolean
+  }
+
   export type FormScalarRelationFilter = {
     is?: FormWhereInput
     isNot?: FormWhereInput
@@ -11998,6 +12028,7 @@ export namespace Prisma {
     type?: SortOrder
     order?: SortOrder
     formId?: SortOrder
+    questions?: SortOrder
   }
 
   export type FieldAvgOrderByAggregateInput = {
@@ -12462,6 +12493,10 @@ export namespace Prisma {
     deleteMany?: SubmissionScalarWhereInput | SubmissionScalarWhereInput[]
   }
 
+  export type FieldCreatequestionsInput = {
+    set: string[]
+  }
+
   export type FormCreateNestedOneWithoutFieldsInput = {
     create?: XOR<FormCreateWithoutFieldsInput, FormUncheckedCreateWithoutFieldsInput>
     connectOrCreate?: FormCreateOrConnectWithoutFieldsInput
@@ -12488,6 +12523,11 @@ export namespace Prisma {
     decrement?: number
     multiply?: number
     divide?: number
+  }
+
+  export type FieldUpdatequestionsInput = {
+    set?: string[]
+    push?: string | string[]
   }
 
   export type FormUpdateOneRequiredWithoutFieldsNestedInput = {
@@ -13046,6 +13086,7 @@ export namespace Prisma {
     label: string
     type?: string
     order: number
+    questions?: FieldCreatequestionsInput | string[]
     answers?: AnswerCreateNestedManyWithoutFieldInput
   }
 
@@ -13054,6 +13095,7 @@ export namespace Prisma {
     label: string
     type?: string
     order: number
+    questions?: FieldCreatequestionsInput | string[]
     answers?: AnswerUncheckedCreateNestedManyWithoutFieldInput
   }
 
@@ -13149,6 +13191,7 @@ export namespace Prisma {
     type?: StringFilter<"Field"> | string
     order?: IntFilter<"Field"> | number
     formId?: StringFilter<"Field"> | string
+    questions?: StringNullableListFilter<"Field">
   }
 
   export type SubmissionUpsertWithWhereUniqueWithoutFormInput = {
@@ -13404,6 +13447,7 @@ export namespace Prisma {
     label: string
     type?: string
     order: number
+    questions?: FieldCreatequestionsInput | string[]
     form: FormCreateNestedOneWithoutFieldsInput
   }
 
@@ -13413,6 +13457,7 @@ export namespace Prisma {
     type?: string
     order: number
     formId: string
+    questions?: FieldCreatequestionsInput | string[]
   }
 
   export type FieldCreateOrConnectWithoutAnswersInput = {
@@ -13459,6 +13504,7 @@ export namespace Prisma {
     label?: StringFieldUpdateOperationsInput | string
     type?: StringFieldUpdateOperationsInput | string
     order?: IntFieldUpdateOperationsInput | number
+    questions?: FieldUpdatequestionsInput | string[]
     form?: FormUpdateOneRequiredWithoutFieldsNestedInput
   }
 
@@ -13468,6 +13514,7 @@ export namespace Prisma {
     type?: StringFieldUpdateOperationsInput | string
     order?: IntFieldUpdateOperationsInput | number
     formId?: StringFieldUpdateOperationsInput | string
+    questions?: FieldUpdatequestionsInput | string[]
   }
 
   export type UserCreateWithoutSessionsInput = {
@@ -13743,6 +13790,7 @@ export namespace Prisma {
     label: string
     type?: string
     order: number
+    questions?: FieldCreatequestionsInput | string[]
   }
 
   export type SubmissionCreateManyFormInput = {
@@ -13755,6 +13803,7 @@ export namespace Prisma {
     label?: StringFieldUpdateOperationsInput | string
     type?: StringFieldUpdateOperationsInput | string
     order?: IntFieldUpdateOperationsInput | number
+    questions?: FieldUpdatequestionsInput | string[]
     answers?: AnswerUpdateManyWithoutFieldNestedInput
   }
 
@@ -13763,6 +13812,7 @@ export namespace Prisma {
     label?: StringFieldUpdateOperationsInput | string
     type?: StringFieldUpdateOperationsInput | string
     order?: IntFieldUpdateOperationsInput | number
+    questions?: FieldUpdatequestionsInput | string[]
     answers?: AnswerUncheckedUpdateManyWithoutFieldNestedInput
   }
 
@@ -13771,6 +13821,7 @@ export namespace Prisma {
     label?: StringFieldUpdateOperationsInput | string
     type?: StringFieldUpdateOperationsInput | string
     order?: IntFieldUpdateOperationsInput | number
+    questions?: FieldUpdatequestionsInput | string[]
   }
 
   export type SubmissionUpdateWithoutFormInput = {

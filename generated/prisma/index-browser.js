@@ -145,7 +145,8 @@ exports.Prisma.FieldScalarFieldEnum = {
   label: 'label',
   type: 'type',
   order: 'order',
-  formId: 'formId'
+  formId: 'formId',
+  questions: 'questions'
 };
 
 exports.Prisma.SubmissionScalarFieldEnum = {

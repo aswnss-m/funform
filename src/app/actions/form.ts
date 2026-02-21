@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
 import prisma from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
+import { generateFieldQuestions } from "@/lib/questions";
 
 export async function createForm(formData: FormData) {
 	const session = await auth.api.getSession({
@@ -38,7 +39,19 @@ export async function createForm(formData: FormData) {
 				],
 			},
 		},
+		include: { fields: true },
 	});
+
+	// Generate 3 question variations for each default field in parallel
+	await Promise.all(
+		form.fields.map(async (field) => {
+			const questions = await generateFieldQuestions(field.label, title);
+			await prisma.field.update({
+				where: { id: field.id },
+				data: { questions },
+			});
+		}),
+	);
 
 	revalidatePath("/dashboard");
 	redirect(`/dashboard/forms/${form.id}`);
@@ -107,12 +120,22 @@ export async function addFormField(
 
 	const nextOrder = lastField ? lastField.order + 1 : 0;
 
+	const form = await prisma.form.findUnique({
+		where: { id: formId },
+		select: { title: true },
+	});
+
+	const questions = form
+		? await generateFieldQuestions(label, form.title)
+		: [label];
+
 	await prisma.field.create({
 		data: {
 			formId,
 			label,
 			type,
 			order: nextOrder,
+			questions,
 		},
 	});
 

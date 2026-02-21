@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd /c/Users/aswin/p/funform && npx prisma generate 2>&1)"
+    ]
+  }
+}

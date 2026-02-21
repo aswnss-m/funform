@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { Mic, MicOff, Send, ArrowRight, CheckCircle2, ChevronRight } from "lucide-react";
+import { Mic, MicOff, ArrowRight, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { submitForm } from "@/app/actions/form";
@@ -11,20 +11,22 @@ interface InteractiveFormProps {
   form: any;
 }
 
+function pickRandom<T>(arr: T[]): T {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
 export function InteractiveForm({ form }: InteractiveFormProps) {
   const [currentFieldIndex, setCurrentFieldIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [currentValue, setCurrentValue] = useState("");
   const [isListening, setIsListening] = useState(false);
-  const [aiQuestion, setAiQuestion] = useState("");
-  const [isLoading, setIsLoading] = useState(true);
+  const [currentQuestion, setCurrentQuestion] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isComplete, setIsComplete] = useState(false);
 
   const recognitionRef = useRef<any>(null);
 
   useEffect(() => {
-    // Initialize Web Speech API
     if (typeof window !== "undefined" && ("SpeechRecognition" in window || "webkitSpeechRecognition" in window)) {
       const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
       recognitionRef.current = new SpeechRecognition();
@@ -38,60 +40,38 @@ export function InteractiveForm({ form }: InteractiveFormProps) {
         setIsListening(false);
       };
 
-      recognitionRef.current.onerror = () => {
-        setIsListening(false);
-      };
-
-      recognitionRef.current.onend = () => {
-        setIsListening(false);
-      };
+      recognitionRef.current.onerror = () => setIsListening(false);
+      recognitionRef.current.onend = () => setIsListening(false);
     }
   }, []);
 
+  // Pick a random question variation whenever the field changes
   useEffect(() => {
     if (currentFieldIndex < form.fields.length) {
-      generateAiQuestion();
+      const field = form.fields[currentFieldIndex];
+      const questions: string[] = field.questions ?? [];
+      setCurrentQuestion(
+        questions.length > 0 ? pickRandom(questions) : field.label
+      );
     } else if (currentFieldIndex === form.fields.length && !isComplete) {
       handleFinalSubmission();
     }
   }, [currentFieldIndex]);
-
-  const generateAiQuestion = async () => {
-    setIsLoading(true);
-    try {
-      const currentField = form.fields[currentFieldIndex];
-      const response = await fetch("/api/generate-question", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          fieldLabel: currentField.label,
-          formTitle: form.title,
-          previousAnswers: answers,
-        }),
-      });
-      const data = await response.json();
-      setAiQuestion(data.question);
-    } catch (error) {
-      setAiQuestion(form.fields[currentFieldIndex].label);
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  const handleNext = () => {
-    if (!currentValue && form.fields[currentFieldIndex].type !== "optional") return;
-
-    const currentField = form.fields[currentFieldIndex];
-    setAnswers((prev) => ({ ...prev, [currentField.id]: currentValue }));
-    setCurrentValue("");
-    setCurrentFieldIndex((prev) => prev + 1);
-  };
 
   const handleFinalSubmission = async () => {
     setIsSubmitting(true);
     await submitForm(form.id, answers);
     setIsSubmitting(false);
     setIsComplete(true);
+  };
+
+  const handleNext = () => {
+    const currentField = form.fields[currentFieldIndex];
+    if (!currentValue && currentField?.type !== "optional") return;
+
+    setAnswers((prev) => ({ ...prev, [currentField.id]: currentValue }));
+    setCurrentValue("");
+    setCurrentFieldIndex((prev) => prev + 1);
   };
 
   const toggleListening = () => {
@@ -125,6 +105,14 @@ export function InteractiveForm({ form }: InteractiveFormProps) {
     );
   }
 
+  if (isSubmitting) {
+    return (
+      <div className="text-4xl font-black animate-pulse uppercase tracking-tighter">
+        SUBMITTING...
+      </div>
+    );
+  }
+
   const currentField = form.fields[currentFieldIndex];
 
   return (
@@ -141,16 +129,10 @@ export function InteractiveForm({ form }: InteractiveFormProps) {
             />
           ))}
         </div>
-        
-        {isLoading ? (
-          <div className="h-48 flex items-center justify-center">
-            <div className="text-4xl font-black animate-pulse uppercase tracking-tighter">GENERATING QUESTION...</div>
-          </div>
-        ) : (
-          <h2 className="text-4xl md:text-6xl font-black tracking-tight leading-[1.1] uppercase animate-in slide-in-from-bottom-8 duration-700">
-            {aiQuestion}
-          </h2>
-        )}
+
+        <h2 className="text-4xl md:text-6xl font-black tracking-tight leading-[1.1] uppercase animate-in slide-in-from-bottom-8 duration-700">
+          {currentQuestion}
+        </h2>
       </div>
 
       <div className="w-full max-w-2xl space-y-8 animate-in fade-in slide-in-from-bottom-12 delay-300 duration-1000">
@@ -189,7 +171,7 @@ export function InteractiveForm({ form }: InteractiveFormProps) {
           PRESS <span className="underline decoration-2 underline-offset-4 font-black">ENTER</span> TO CONTINUE OR USE <span className="underline decoration-2 underline-offset-4 font-black">VOICE</span>
         </p>
       </div>
-      
+
       <footer className="fixed bottom-12 left-0 right-0 px-12 flex justify-between items-end opacity-20 hover:opacity-100 transition-opacity">
         <div className="text-left">
           <p className="text-xs font-black uppercase tracking-widest">{form.title}</p>

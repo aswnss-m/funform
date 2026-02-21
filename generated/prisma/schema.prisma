@@ -42,13 +42,14 @@ model Form {
 }
 
 model Field {
-  id      String   @id @default(cuid())
-  label   String
-  type    String   @default("text") // text, email, phone, number
-  order   Int
-  formId  String
-  form    Form     @relation(fields: [formId], references: [id], onDelete: Cascade)
-  answers Answer[]
+  id        String   @id @default(cuid())
+  label     String
+  type      String   @default("text") // text, email, phone, number
+  order     Int
+  formId    String
+  questions String[] @default([])
+  form      Form     @relation(fields: [formId], references: [id], onDelete: Cascade)
+  answers   Answer[]
 
   @@map("field")
 }

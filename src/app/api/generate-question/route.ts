@@ -2,28 +2,41 @@ import { google } from "@ai-sdk/google";
 import { generateText } from "ai";
 
 export async function POST(req: Request) {
-  const { fieldLabel, previousAnswers, formTitle, persona } = await req.json();
+  const { fieldLabel, previousAnswers, formTitle } = await req.json();
 
-  const prompt = `
-    You are an AI form assistant for a form titled "${formTitle}". 
-    Your goal is to ask the user for their "${fieldLabel}" in a friendly, conversational, and engaging way.
-    
-    Context:
-    - Current field to collect: ${fieldLabel}
-    - Previous answers given: ${JSON.stringify(previousAnswers)}
-    
-    Instructions:
-    - Do NOT just ask the question directly (e.g., don't just say "What is your email?").
-    - Be creative. Use the context of previous answers if they exist to make the conversation flow.
-    - Keep it concise but "fun" and "alive".
-    - Ask ONLY ONE question.
-    - The output should be just the question text.
-  `;
+  const context =
+    previousAnswers && Object.keys(previousAnswers).length > 0
+      ? `\nConversation so far: ${JSON.stringify(previousAnswers)}`
+      : "";
+
+  const prompt = `You're filling out a form called "${formTitle}" with someone in a real-time conversation.${context}
+
+Now ask them for their "${fieldLabel}" — but make it feel human, like you're actually talking to them.
+
+Rules:
+- Write like a real person, not a form bot
+- If there's prior context above, reference it naturally (e.g. use their name if you know it)
+- Be warm but direct — no "Could you please" or "Would you mind"
+- One sentence, short and punchy
+- No filler openers like "Great!" or "Perfect!"
+
+Return ONLY a raw JSON array of exactly 3 question variations. No markdown, no explanation.
+Example: ["question 1", "question 2", "question 3"]`;
 
   const { text } = await generateText({
-    model: google("gemini-1.5-flash"),
+    model: google("gemini-2.0-flash"),
     prompt,
   });
 
-  return Response.json({ question: text });
+  try {
+    const cleaned = text.trim().replace(/^```json\s*|```$/g, "").trim();
+    const questions = JSON.parse(cleaned);
+    if (Array.isArray(questions) && questions.length >= 1) {
+      return Response.json({ questions: questions.slice(0, 3) });
+    }
+  } catch {
+    // fallback
+  }
+
+  return Response.json({ questions: [text.trim()] });
 }
